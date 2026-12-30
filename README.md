@@ -6,7 +6,7 @@
 
 Port de *The Joylancer: Legendary Motor Knight* a PS Vita. Es un motor compatible con GameMaker Studio 1 (no es un emulador) que lee los archivos de **tu copia**; parte del motor de SamuraiGunnVita.
 
-**Versión 0.1.0, primera versión de prueba.**
+**Versión 0.2.0, de prueba.** Añade la página para sacar tu VPK personal sin instalar herramientas de programación.
 
 ### 🤖 Proyecto 100 % "vibecoded"
 El código, las herramientas, las pruebas y la documentación los ha escrito una IA (Claude Code, con Claude Opus 5.6 y Claude Sonnet 5.6). El usuario dirige y decide. Puede haber errores que nadie ha revisado a mano.
@@ -21,11 +21,12 @@ El código, las herramientas, las pruebas y la documentación los ha escrito una
 |---|---|---|---|
 | The Joylancer: Legendary Motor Knight | 315540 | 937390 | 35 723 798 bytes · SHA-256 `afb0d48ef43051fd3c50343a7b3d2d40ae0111bd35eff3e55ea6cd7f7ca68dc4` |
 
-### Dos formas de tenerlo
+### Tres formas de tenerlo
 | VPK | Cómo se consigue | Qué lleva | Se comparte |
 |---|---|---|---|
 | **Público** | Descargarlo de [Releases](../../releases) | Solo el motor | Sí |
-| **Personal** (más rápido) | Sacarlo tú con `tools/vpk_personal.py` | El motor y las rutinas de tu copia traducidas a código nativo | **Nunca** |
+| **Personal, con la página** (más rápido) | Sacarlo tú con `joylancer-pagina-0.2.0.zip` | El motor y las rutinas de tu copia traducidas a código nativo | **Nunca** |
+| **Personal, a mano** | Sacarlo tú con `tools/vpk_personal.py` | El motor y las rutinas de tu copia traducidas a código nativo | **Nunca** |
 
 ### Rendimiento en una Vita real (PCH-1001, 444/222 MHz)
 Medido con pulsaciones automáticas en 8 fases, en tramos de 10 segundos. Nadie lo ha jugado a mano de principio a fin y el sonido no se ha comprobado de oído.
@@ -47,7 +48,21 @@ En imágenes por segundo. La mayor parte del tiempo ambos van a 60. Al empezar u
 
 El port está pensado para 500/222 MHz; subir los relojes es decisión tuya y supone más calor y desgaste.
 
-### Sacar tu VPK personal
+### Sacar tu VPK personal con la página (lo más fácil)
+Hace falta Python 3, Chrome o Edge recientes y unos 3 GB de memoria libre.
+
+1. Descarga `joylancer-pagina-0.2.0.zip` de [Releases](../../releases) y descomprímelo.
+2. En esa carpeta ejecuta `python abrir.py`. La primera vez baja el compilador (unos 23 MB) de [xob0t/radical](https://github.com/xob0t/radical) y abre la página en tu navegador.
+3. Elige el `data.win` de tu copia y espera (unos 15 minutos) sin cerrar la pestaña.
+4. Guarda `joylancer.vpk`. Se instala igual que el público, con los mismos datos.
+
+Todo se hace en tu PC: el juego no se sube a ningún sitio. Ese VPK es solo para ti.
+
+En una Vita real, el VPK sacado con la página dio 54–60 imágenes por segundo de peor tramo en 7 de 8 fases; en `area2_stage2` bajó una de tres veces a 48,7.
+
+El compilador y el empaquetado del navegador son de [xob0t/radical](https://github.com/xob0t/radical) (licencia MIT, en `tools/web/LICENCIA-radical.txt`).
+
+### Sacar tu VPK personal a mano
 Hace falta Python 3, Git, make, CMake, Ninja, un compilador de C++ para PC con zlib (en Windows, MSYS2 ucrt64) y [VitaSDK](https://vitasdk.org) con vitaShaRK, mathneon, taihen, SceShaccCgExt, libvorbis, libogg y zlib.
 
 ```
@@ -66,11 +81,13 @@ Para usar tus propias imágenes en la burbuja y la LiveArea, ponlas en `motor/vi
 
 ## English
 
-PS Vita port of *The Joylancer: Legendary Motor Knight*: a GameMaker Studio 1 compatible runner (not an emulator) that reads the files of **your own legal copy** (Steam App ID 315540, build 937390). **Version 0.1.0, first test release.**
+PS Vita port of *The Joylancer: Legendary Motor Knight*: a GameMaker Studio 1 compatible runner (not an emulator) that reads the files of **your own legal copy** (Steam App ID 315540, build 937390). **Version 0.2.0, test release.**
 
 Written entirely by AI (Claude Code, Claude Opus 5.6 and Claude Sonnet 5.6). Unofficial non-profit fan project, not affiliated with the authors, Steam or Sony. It does not support piracy. Neither the repository nor the published VPK contains the game or code taken from it.
 
-**Two builds:** the public VPK ([Releases](../../releases)) contains only the engine. For more speed, `python tools/vpk_personal.py "<your Joylancer folder>"` translates the routines from your own copy into native code and builds a personal VPK, which must never be shared.
+**Easiest personal build:** download `joylancer-pagina-0.2.0.zip` from [Releases](../../releases), run `python abrir.py` and pick your `data.win`; the VPK is built in your browser (about 15 minutes, nothing is uploaded). Compiler and packaging by [xob0t/radical](https://github.com/xob0t/radical) (MIT).
+
+**Two kinds of build:** the public VPK ([Releases](../../releases)) contains only the engine. For more speed, `python tools/vpk_personal.py "<your Joylancer folder>"` translates the routines from your own copy into native code and builds a personal VPK, which must never be shared.
 
 **Install:** install the VPK (needs `libshacccg.suprx`), copy `data.win`, `suplex.ini`, `music`, `movies` and `paintings` to `ux0:data/joylancer/game/`, and launch. The first run prepares the data (about 3 minutes).
 

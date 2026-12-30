@@ -3,7 +3,7 @@
 ✅ visto en la Vita · 🖥️ solo en PC o Vita3K · ⬜ pendiente. Los estudios sobre archivos se marcan «hecho».
 
 ## Ahora
-**Release 0.1.0** (29-12-2026): VPK público de solo motor y herramienta `tools/vpk_personal.py`. En la consola de pruebas (444/222) el personal va a 60 casi siempre (peor tramo 56); el público baja a 40 en `area3_stage1`. Falta subir esa fase del público, jugarlo a mano y el sonido.
+**0.2.0** (30-12-2026): la página `tools/web/` saca el VPK personal en el navegador. El VPK público es el mismo de la 0.1.0 (baja a 40 en `area3_stage1`). Falta jugarlo a mano, el sonido, la memoria total y la carga por núcleo.
 
 ## Hitos
 | # | Hito | Estado |
@@ -60,5 +60,6 @@
 - El cuestionario inicial resume estos controles en lugar de preguntar por teclado o mando.
 | 29-12-2026 | **0.1.0 público** (release) | heap 76 MB (total sin medir) | sin mirar (láminas: 80 MB) | sin mirar | sin medir por núcleo | peor tramo 40 (`area3_stage1`), 52–53 en otras dos; resto 59–60 | 444/222 | ✅ automático |
 | 29-12-2026 | 0.1.0 personal de la herramienta | heap 61 MB (total sin medir) | sin mirar (láminas: 80 MB) | sin mirar | sin medir por núcleo | 8 fases: peor tramo 56 | 444/222 | ✅ automático |
+| 29-12-2026 | VPK de la página web `76cd3ae8…` (personal, compilado en el navegador) | heap 55–59 MB (total sin medir) | 15 MB libres (láminas: 80 MB) | mezcla: ~10–17 ms, picos sueltos de hasta 116 (tope 1) | sin medir por núcleo | 7 de 8 fases: peor tramo 54–60; `area2_stage2` 48,7 y al repetir 54,9 y 58,8 | 444/222 | ✅ automático |
 
 Vita3K no se ha repetido con los VPK de la 0.1.0.

@@ -10,6 +10,11 @@
 - Datos en `ux0:data/joylancer/`; sin perfiles de prueba.
 - La consola de pruebas no tiene plugin para subir a 500 MHz.
 
+## Página web para sacar el VPK (29-12-2026)
+- `python tools/web/abrir.py`; sin guardar en el repositorio ni publicar. `build/web_site/` se rehace con `tools/web/preparar.py`.
+- ✅ Su VPK, en la consola de pruebas (444/222): 5631/5631 rutinas, 8 fases; `area2_stage2` baja a veces (48,7 en una de tres pasadas) por los choques (`scr_phys_move_x`).
+- Instalado ahora en la consola de pruebas; atajo quitado, quedan los perfiles de prueba (y lo que el usuario haya jugado con ellos). Consola libre.
+
 ## Visto funcionando
 - Vita3K, desde cero: prepara los datos en ~16 s (idénticos a los del PC) y entra al juego.
 - Vita3K: logos, introducción, título, menú principal, opciones y un combate con salto, lanza, esquiva, motor y deslizamiento.
@@ -28,12 +33,10 @@
 - Instalada en la consola de pruebas esta versión; sin archivos de prueba; consola libre. Grabar: `work/graba.sh`; medir: `work/mide.sh`.
 
 ## Siguientes pasos, en orden
-1. Bajadas que quedan: no son parones, sino escenas donde lógica (8–11 ms) más dibujo (7–10 ms) pasan de 16,7 ms. Para verlos: `save/sampler` y las líneas `[paso lento]` y `[perf]`. `save/sinprecarga` apaga la traducción al cargar.
-2. Herramienta para sacar la versión compilada desde la copia de cada persona.
-3. Audio (peor mezcla 9–11 ms, tope 1), tirones, RAM total y carga por núcleo.
-4. Release: VPK solo motor, herramienta, README, `docs/controls.png` y zip para otra Vita (reglas 30, 36 y 25 de VitaComun). Pedir permiso antes.
-
-Sin tareas en marcha ni consolas reservadas.
+1. El usuario lo juega a mano en la Vita y escucha el sonido.
+2. Audio (peor mezcla 10–17 ms, tope 1), RAM total y carga por núcleo.
+3. Tirones de `area2_stage2` (cientos de `instance_place` en un paso; dos intentos de acelerarlo el 29-12 no ganaban nada) y `areaa_stage2`.
+4. Release 0.2.0: `python tools/web/preparar.py` y `python tools/web/empaquetar.py 0.2.0 <palabras privadas>`; los `.wasm` con `tools/web/wasm.sh`.
 
 ## Compilar con lo aprendido (PGO)
 Siempre en `build/vita_pgo`. Repetir entero si cambia el motor.
