@@ -36,7 +36,7 @@
 1. El usuario lo juega a mano en la Vita y escucha el sonido.
 2. Audio (peor mezcla 10–17 ms, tope 1), RAM total y carga por núcleo.
 3. Tirones de `area2_stage2` (cientos de `instance_place` en un paso; dos intentos de acelerarlo el 29-12 no ganaban nada) y `areaa_stage2`.
-4. Release 0.2.0: `python tools/web/preparar.py` y `python tools/web/empaquetar.py 0.2.0 <palabras privadas>`; los `.wasm` con `tools/web/wasm.sh`.
+4. Release 0.2.0 publicada el 30-12-2026. Para rehacer el paquete: `python tools/web/preparar.py` y `python tools/web/empaquetar.py 0.2.0 <palabras privadas>`; los `.wasm` con `tools/web/wasm.sh`.
 
 ## Compilar con lo aprendido (PGO)
 Siempre en `build/vita_pgo`. Repetir entero si cambia el motor.

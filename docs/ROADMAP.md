@@ -3,7 +3,7 @@
 ✅ visto en la Vita · 🖥️ solo en PC o Vita3K · ⬜ pendiente. Los estudios sobre archivos se marcan «hecho».
 
 ## Ahora
-**0.2.0** (30-12-2026): la página `tools/web/` saca el VPK personal en el navegador. El VPK público es el mismo de la 0.1.0 (baja a 40 en `area3_stage1`). Falta jugarlo a mano, el sonido, la memoria total y la carga por núcleo.
+**0.2.0** (30-12-2026, publicada: release v0.2.0, descargada y comprobada por SHA-256; página `ecacadb3…`): la página `tools/web/` saca el VPK personal en el navegador. El VPK público es el mismo de la 0.1.0 (baja a 40 en `area3_stage1`). Falta jugarlo a mano, el sonido, la memoria total y la carga por núcleo.
 
 ## Hitos
 | # | Hito | Estado |
